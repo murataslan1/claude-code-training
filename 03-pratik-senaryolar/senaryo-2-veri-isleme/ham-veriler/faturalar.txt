@@ -1,0 +1,33 @@
+ŞUBAT 2025 EK HARCAMA NOTLARI
+================================
+
+Not: Aşağıdaki harcamalar makbuz CSV'sine girilmemiş, elle tutulmuş kayıtlar.
+
+02 Şubat - Trendyol'dan ayakkabı aldım, 849 TL. Kategori: Giyim
+
+05 Şubat - Arabaya lastik değiştirdim. 1.240 TL ödedim. Ulaşım kategorisine gir.
+
+07 Şubat - Kahve dükkanında çalışırken harcadım: 95 TL. Yeme-İçme sayılsın.
+
+09 Şubat - İnternet faturası geldi, 399 TL. Faturalar.
+
+11 Şubat - Yeni kulaklık aldım online (Hepsiburada), 1.150 TL. Eğlence mi elektronik mi?
+  -> Eğlence olarak kaydet şimdilik.
+
+14 Şubat - Sevgililer günü akşam yemeği. 670 TL. Yeme-İçme.
+
+16 Şubat - Eczaneden göz damlası + ilaç, 312 TL. Sağlık.
+
+19 Şubat - Migros'tan çok alışveriş yaptım, yaklaşık 720 TL. Market.
+
+22 Şubat - Taksi (yağmurlu havada), 85 TL. Ulaşım.
+
+25 Şubat - Film izleme platformu yeni abonelik - BluTV, 129 TL. Eğlence.
+
+26 Şubat - Doktor muayene + kan tahlili, 580 TL. Sağlık.
+
+28 Şubat - Elektrik faturası (şubat), 410 TL. Faturalar.
+
+--------------------------------
+Toplam not girilen tutar: 6.639 TL
+(Doğrulama: bu sayıyı CSV hesabı ile karşılaştır)

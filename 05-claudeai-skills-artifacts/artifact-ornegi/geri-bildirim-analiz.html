@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Müşteri Geri Bildirim Analizörü</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      padding: 36px;
+      max-width: 680px;
+      width: 100%;
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .artifact-badge {
+      display: inline-block;
+      background: #f0f0f0;
+      color: #555;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: 12px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      resize: vertical;
+      color: #222;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #6c47ff;
+    }
+
+    .btn {
+      margin-top: 14px;
+      padding: 11px 28px;
+      background: #6c47ff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: #5535d4; }
+    .btn:disabled { background: #aaa; cursor: not-allowed; }
+
+    #result {
+      margin-top: 28px;
+      display: none;
+    }
+
+    #result h2 {
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 14px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: #fafafa;
+      border: 1.5px solid #e8e8e8;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .card .card-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #888;
+      margin-bottom: 6px;
+    }
+
+    .card .card-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Kategoriler */
+    .tag-urun    { background: #e8f4fd; color: #1565c0; }
+    .tag-destek  { background: #fce4ec; color: #b71c1c; }
+    .tag-fiyat   { background: #fff8e1; color: #f57f17; }
+    .tag-genel   { background: #f3e5f5; color: #6a1b9a; }
+
+    /* Öncelik */
+    .prio-yuksek { background: #fdecea; color: #c62828; }
+    .prio-orta   { background: #fff3e0; color: #e65100; }
+    .prio-dusuk  { background: #e8f5e9; color: #2e7d32; }
+
+    .summary-box {
+      background: #f9f9f9;
+      border-left: 4px solid #6c47ff;
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    .summary-box strong { color: #1a1a1a; }
+
+    .hint {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #999;
+      border-top: 1px solid #eee;
+      padding-top: 14px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <span class="artifact-badge">Claude.ai Artifact Örneği</span>
+
+  <header>
+    <h1>Müşteri Geri Bildirim Analizörü</h1>
+    <p>Müşteri yorumunu yapıştırın, kategori ve öncelik otomatik belirlensin.</p>
+  </header>
+
+  <label for="feedback">Geri Bildirim</label>
+  <textarea id="feedback" placeholder="Örnek: Ürün harika ama müşteri desteği çok yavaş yanıt verdi. 3 gün bekledim..."></textarea>
+  <button class="btn" id="analyzeBtn" onclick="analyze()">Analiz Et</button>
+
+  <div id="result">
+    <h2>Analiz Sonucu</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Kategori</div>
+        <div class="card-value"><span id="categoryTag" class="tag"></span></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Öncelik</div>
+        <div class="card-value"><span id="priorityTag" class="tag"></span></div>
+      </div>
+    </div>
+    <div class="summary-box" id="summary"></div>
+  </div>
+
+  <p class="hint">
+    Bu araç, Claude.ai'de <em>"Müşteri yorumlarını analiz eden bir HTML aracı yaz"</em>
+    promptuyla saniyeler içinde üretilebilecek türden bir <strong>Artifact</strong> örneğidir.
+    Harici kütüphane kullanmaz — tarayıcıda doğrudan çalışır.
+  </p>
+
+</div>
+
+<script>
+  const RULES = {
+    destek: {
+      keywords: ["destek", "support", "yanıt", "yavaş", "bekledi", "iletişim", "ekip", "temsilci", "çözüm", "sorun"],
+      label: "Müşteri Desteği",
+      tagClass: "tag-destek"
+    },
+    fiyat: {
+      keywords: ["fiyat", "pahalı", "ucuz", "maliyet", "ücret", "abonelik", "plan", "bütçe", "para", "tl", "dolar"],
+      label: "Fiyat / Ödeme",
+      tagClass: "tag-fiyat"
+    },
+    urun: {
+      keywords: ["ürün", "özellik", "hata", "bug", "çalışmıyor", "arayüz", "kullanım", "tasarım", "performans", "hız", "yavaş", "güzel", "harika", "beğen"],
+      label: "Ürün / Özellik",
+      tagClass: "tag-urun"
+    }
+  };
+
+  function detectCategory(text) {
+    const lower = text.toLowerCase();
+    const scores = {};
+    for (const [key, rule] of Object.entries(RULES)) {
+      scores[key] = rule.keywords.filter(k => lower.includes(k)).length;
+    }
+    const best = Object.entries(scores).sort((a, b) => b[1] - a[1])[0];
+    return best[1] > 0 ? best[0] : "genel";
+  }
+
+  function detectPriority(text) {
+    const lower = text.toLowerCase();
+    const highSignals = ["berbat", "rezalet", "hayal kırıklığı", "asla", "iptal", "şikâyet", "şikayet", "geri ödeme", "hukuk", "hiç çalışmıyor", "günlerdir"];
+    const lowSignals  = ["teşekkür", "mükemmel", "harika", "süper", "bravo", "devam edin", "öneri", "küçük", "minor"];
+
+    if (highSignals.some(s => lower.includes(s))) return "yuksek";
+    if (lowSignals.some(s => lower.includes(s)))  return "dusuk";
+    return "orta";
+  }
+
+  function priorityLabel(p) {
+    return { yuksek: "Yüksek", orta: "Orta", dusuk: "Düşük" }[p];
+  }
+
+  function buildSummary(text, cat, prio) {
+    const catLabel = cat === "genel" ? "Genel" : RULES[cat]?.label;
+    const prioLabel = priorityLabel(prio);
+    const chars = text.length;
+    const words = text.trim().split(/\s+/).length;
+    return `<strong>Kategori:</strong> ${catLabel} &nbsp;|&nbsp; <strong>Öncelik:</strong> ${prioLabel}<br><br>` +
+      `Yorum <strong>${words} kelime</strong> (${chars} karakter) içeriyor. ` +
+      `Belirlenen kategori "<strong>${catLabel}</strong>" ve öncelik "<strong>${prioLabel}</strong>" olarak işaretlendi. ` +
+      `Bu bildirim ${prio === "yuksek" ? "en kısa sürede ilgili ekibe iletilmeli" : prio === "orta" ? "standart süreçte değerlendirilmeli" : "genel geri bildirim havuzuna eklenebilir"}.`;
+  }
+
+  function analyze() {
+    const text = document.getElementById("feedback").value.trim();
+    if (!text) { alert("Lütfen bir geri bildirim girin."); return; }
+
+    const btn = document.getElementById("analyzeBtn");
+    btn.disabled = true;
+    btn.textContent = "Analiz ediliyor...";
+
+    setTimeout(() => {
+      const cat  = detectCategory(text);
+      const prio = detectPriority(text);
+
+      const catInfo = cat === "genel"
+        ? { label: "Genel", tagClass: "tag-genel" }
+        : { label: RULES[cat].label, tagClass: RULES[cat].tagClass };
+
+      const catEl  = document.getElementById("categoryTag");
+      const prioEl = document.getElementById("priorityTag");
+
+      catEl.textContent  = catInfo.label;
+      catEl.className    = "tag " + catInfo.tagClass;
+
+      prioEl.textContent = priorityLabel(prio);
+      prioEl.className   = "tag prio-" + prio;
+
+      document.getElementById("summary").innerHTML = buildSummary(text, cat, prio);
+
+      const result = document.getElementById("result");
+      result.style.display = "block";
+      result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      btn.disabled = false;
+      btn.textContent = "Analiz Et";
+    }, 400);
+  }
+</script>
+</body>
+</html>

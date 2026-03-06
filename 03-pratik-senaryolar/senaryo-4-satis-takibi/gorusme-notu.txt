@@ -1,0 +1,38 @@
+SATIŞ GÖRÜŞME NOTU
+==================
+Tarih: 28 Şubat 2026
+Yer: Zoom (online)
+Süre: ~45 dk
+
+Katılımcılar:
+- Bizden: Ayşe Yıldız (Hesap Yöneticisi), Burak Şahin (Çözüm Mimarı)
+- Müşteri: Kaan Demir (COO, TechStart A.Ş.), Selin Arslan (IT Müdürü)
+
+---
+
+GÖRÜŞME AKIŞI (kabaca)
+
+ilk 10dk tanışma + gündem. kaan bize şirketi anlattı — 3 yıllık startup, 60 çalışan, hızlı büyüyorlar. şu an sıkıntıları çok.
+
+SORUNLAR (kaan ağırlıklı konuştu):
+- her hafta pazartesi rapor toplantısı var, her takım başı ayrı excel açıyor!! toplantı 3 saat sürüyor sadece veriyi bir araya getirmek için. berbat.
+- selin ekledi: 4 farklı sistem var (CRM, ERP, muhasebe, proje takip) hiçbiri konuşmuyor birbiriyle. manüel export-import. hata riski yüksek
+- selin: geçen ay muhasebe ile CRM arasında 12k TL fark çıktı, 2 gün uğraştılar bulmak için
+
+çözüm tartışması:
+burak entegrasyon modülümüzü anlattı. kaan ilgili göründü, fiyatı sordu. burak "teklif hazırlayacağız" dedi. selin teknik dok istedi.
+
+demo:
+kaan kesinlikle demo görmek istiyor. "kendi verilerimizle görmek istiyoruz" dedi. selin de katıldı.
+
+fiyat konusu:
+kaan bütçe konuşmak istedi, burak "teklife göre konuşalım" dedi. kaan "q2 başı devreye almak istiyoruz, bütçe sıkı" dedi
+
+diğer notlar:
+- şu an 3 rakip firma da değerlendiriyorlarmış (isim vermedi)
+- karar verici kaan + cfo (cfo toplantıda yoktu)
+- selin teknik olarak ikna olmuş gibi göründü
+- kaan referans müşteri istedi ("benzer sektörden")
+
+kapanış:
+ayşe özet geçti, sonraki adımları söyledi. kaan "tamam, bekleriz" dedi.
