@@ -38,8 +38,7 @@ Bu modülü tamamladığınızda:
 08-executive-assistant/
 ├── README.md                    ← Bu dosya
 ├── initialize-prompt.md         ← Executive Assistant kurulum prompt'u
-├── kavramlar.md                 ← Temel kavramlar ve mimari açıklama
-└── uygulama.md                  ← Adım adım uygulama rehberi
+└── initialize-prompt-EN.txt     ← Aynı prompt'un İngilizce orijinali (düz metin)
 ```
 
 ---
